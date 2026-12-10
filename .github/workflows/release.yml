@@ -36,5 +36,10 @@ jobs:
           name: nugets
           path: nugets/*
           retention-days: 1
+      - name: Get NuGet trusted publishing API key
+        uses: NuGet/login@v1.2.0
+        id: login
+        with:
+          user: ${{ vars.NUGET_TRUSTED_PUBLISHING_USER }}
       - name: Deploy to NuGet
-        run: dotnet nuget push nugets/*.nupkg --api-key ${{ secrets.NUGET_PUBLISH_API_KEY }} --source ${{ vars.NUGET_API_URL }}
+        run: dotnet nuget push nugets/*.nupkg --api-key ${{ steps.login.outputs.NUGET_API_KEY }} --source ${{ vars.NUGET_API_URL }}
